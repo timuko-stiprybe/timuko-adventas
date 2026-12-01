@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24 dienos su Timuku</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#702d3b;color:#f5e9d3;font-family:Georgia,serif;text-align:center}
+main{max-width:620px;margin:auto;padding:28px 18px}
+h1{font-size:clamp(32px,7vw,52px);margin:18px 0}
+p{line-height:1.6}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0}
+button{font:inherit;cursor:pointer}
+.door{aspect-ratio:1;border:1px solid #c6a46e;border-radius:8px;background:#843d4b;color:#f5e9d3;font-size:26px}
+.door:enabled{background:#f5e9d3;color:#702d3b}
+.door:disabled{cursor:default;opacity:.65}
+.door small{display:block;font:12px system-ui;margin-top:8px}
+dialog{border:1px solid #c6a46e;border-radius:16px;background:#f5e9d3;color:#702d3b;width:min(90%,460px);padding:30px;animation:open .35s ease}
+dialog::backdrop{background:#220b16bb}
+dialog button{background:#702d3b;color:white;border:0;border-radius:8px;padding:12px 24px}
+@keyframes open{from{opacity:0;transform:scale(.85) rotateY(-30deg)}to{opacity:1;transform:none}}
+footer{font-size:13px}
+#message{white-space:pre-line}
+#media img,#media video{max-width:100%;border-radius:10px;margin:12px 0}
+</style>
+</head>
+<body>
+<main>
+<small>✦ &nbsp; TIMUKO STIPRYBĖ AUGTI &nbsp; ✦</small>
+<h1>24 dienos su Timuku</h1>
+<p>Kasdien iki Kalėdų – po naują langelį.</p>
+<div id="grid"></div>
+<p>Atverkite jau paskelbtus langelius. Kitų dar palaukime!</p>
+<footer>Paramos fondas „Timuko stiprybė augti“ · 2026</footer>
+</main>
+<dialog id="modal">
+<small id="date"></small>
+<h1 style="font-size:34px">♡</h1>
+<h2 id="heading"></h2>
+<p id="message"></p>
+<div id="media"></div>
+<p id="ending"></p>
+<button id="close">Užverti langelį</button>
+</dialog>
+<script>
+const stories={
+1:{
+title:'Šiandien – tiesiog ačiū.',
+text:'Prieš pradėdami skaičiuoti dienas iki Kalėdų, norime pasidžiaugti tuo, ką jau turime.\n\nŽmonėmis. Jumis.',
+end:'Iki rytojaus!'
+},
+2:{
+title:'Ar gerai mane pažįstate?',
+text:'Jeigu Timukui leistume visą dieną veikti tai, ką jis labiausiai mėgsta, ką jis pasirinktų?\n\nA. Žaisti su vandeniu 💦\n\nB. Dėlioti dėliones 🧩\n\nC. Bėgioti 🏃',
+end:'Savo spėjimu pasidalykite mūsų „Facebook“ puslapyje. Teisingą atsakymą sužinosite vakare!'
+}
+};
+
+const grid=document.querySelector('#grid');
+const modal=document.querySelector('#modal');
+const order=[12,7,21,3,18,1,14,24,5,16,9,20,23,11,4,17,8,19,13,2,15,6,22,10];
+
+function today(){
+return new Intl.DateTimeFormat('sv-SE',{
+timeZone:'Europe/Vilnius',
+year:'numeric',
+month:'2-digit',
+day:'2-digit'
+}).format(new Date());
+}
+
+function render(){
+grid.replaceChildren();
+for(const n of order){
+const b=document.createElement('button');
+b.className='door';
+const available=!!stories[n]&&today()>=`2026-12-${String(n).padStart(2,'0')}`;
+b.disabled=!available;
+b.textContent=n;
+const s=document.createElement('small');
+s.textContent=available?'Atverti':'🔒';
+b.append(s);
+b.onclick=()=>{
+if(!available)return;
+const story=stories[n];
+document.querySelector('#date').textContent=`GRUODŽIO ${n} D.`;
+document.querySelector('#heading').textContent=story.title;
+document.querySelector('#message').textContent=story.text;
+document.querySelector('#ending').textContent=story.end||'';
+const media=document.querySelector('#media');
+media.replaceChildren();
+if(story.image){
+const img=document.createElement('img');
+img.src=story.image;
+img.alt='Timuko akimirka';
+media.append(img);
+}
+if(story.video){
+const video=document.createElement('video');
+video.src=story.video;
+video.controls=true;
+video.playsInline=true;
+media.append(video);
+}
+modal.showModal();
+};
+grid.append(b);
+}
+}
+document.querySelector('#close').onclick=()=>modal.close();
+modal.addEventListener('close',()=>{
+document.querySelector('#media').replaceChildren();
+});
+render();
+setInterval(render,60000);
+</script>
+</body>
+</html>
