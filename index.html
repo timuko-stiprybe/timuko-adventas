@@ -22,6 +22,8 @@ dialog button{background:#702d3b;color:white;border:0;border-radius:8px;padding:
 @keyframes open{from{opacity:0;transform:scale(.85) rotateY(-30deg)}to{opacity:1;transform:none}}
 footer{font-size:13px}
 #message{white-space:pre-line}
+dialog.letter{max-height:calc(100dvh - 32px);overflow-y:auto}
+dialog.letter #message{text-align:left}
 #media img,#media video{max-width:100%;border-radius:10px;margin:12px 0}
 </style>
 </head>
@@ -71,7 +73,8 @@ end:'Ne visus sunkumus galima pamatyti akimis. Bet tai nereiškia, kad jų nėra
 10:{"title":"Mano supergalia","text":"Vos 9 kilogramai svorio, o energijos – už kokius 90!\nNet Supermenui kartais reikia pailsėti. Man – nebūtinai. 😂\n\nKaip manote, kokia yra didžiausia mano supergalia?\nA. Neišsenkanti energija.\nB. Gebėjimas būti visur vienu metu.\nC. Gebėjimas išvesti tėtį iš kantrybės.\nD. Visos išvardytos. 😎"},
 11:{"title":"Šiandien klausimus užduodate jūs!","text":"Gal jau seniai norėjote ko nors paklausti Timuko ar manęs? Apie mūsų kasdienybę, Kalėdas, o gal apie kokią smulkmeną, kurią pastebėjote mūsų istorijose? Palikite klausimą po šiandienos įrašu. Laukiam jų abu, o į kai kuriuos, nujaučiu, Timukas norės atsakyti pats."},
 12:{"title":"Timuko metų apdovanojimai 2026","text":"","video":"timuko-metu-apdovanojimai-2026.mp4"},
-13:{"title":"Tas pats pasaulis. Kitas aukštis.","text":"","video":"timuko-pasaulis-2026-12-13.mp4"}
+13:{"title":"Tas pats pasaulis. Kitas aukštis.","text":"","video":"timuko-pasaulis-2026-12-13.mp4"},
+14:{"title": "Laiškas Kalėdų Seneliui", "text": "Mielas Kalėdų Seneli,\n\nŠiemet pirmiausia prašau sveikatos visiems savo vaikams.\n\nPrašau, kad Timukas augtų. Kad maistas taptų malonumu, o ne iššūkiu. Kad vieną dieną galėčiau paburbėti, jog jis ir vėl ištuštino visą šaldytuvą, užuot džiaugusis kiekvienu suvalgytu kąsniu.\n\nNorėčiau, kad kitais metais būtų mažiau ligoninių, tyrimų ir gydytojų kabinetų. Kad pagaliau krautume lagaminus pirmosioms tikroms šeimos atostogoms. Kad kelionės tikslą rinktumėmės pagal tai, ką norime pamatyti, o ne pagal tai, kur dirba reikalingas gydytojas.\n\nJeigu įmanoma, norėčiau ir šiek tiek mažiau lūžtančių spintų bei dūžtančių televizorių. Nors, pažįstant Timuką, gal paprasčiau būtų pasirūpinti atsparesniais baldais.\n\nBet labiausiai, Kalėdų Seneli, norėčiau, kad mano sūnus užaugtų žmogumi, kuriam niekada nekiltų klausimas, ar jis vertas meilės. Kad net sunkiausiomis gyvenimo akimirkomis jis neabejotų, jog yra reikalingas, laukiamas ir mylimas. Kad žinotų, jog meilės nereikia užsitarnauti nei pasiekimais, nei geru elgesiu, nei gebėjimu pateisinti kitų lūkesčius.\n\nNorėčiau, kad gyvenimas jam būtų dosnus. Ne daiktais, o žmonėmis, patirtimis, galimybėmis ir akimirkomis, kurias norėtųsi prisiminti.\n\nAš nesvajoju apie tobulą jo gyvenimą. Svajoju apie gyvenimą, kurį jam pačiam būtų gera gyventi.\n\nO jeigu kada nors ateis diena, kai jis bus aukštesnis už mane, suvalgys daugiau už mane ir iškeliaus pažinti pasaulio, kuriame manęs šalia reikės vis mažiau, žinok, Kalėdų Seneli, būsi išpildęs vienus didžiausių mano norų.\n\nSu meile,\nTimuko mama.\n\nP. S. Jeigu rogėse dar liks vietos, įmesk dėžę agurkų. Tikrai nepražus. ❤️", "letter": true}
 };
 
 const grid=document.querySelector('#grid');
@@ -101,6 +104,7 @@ b.append(s);
 b.onclick=()=>{
 if(!available)return;
 const story=stories[n];
+modal.classList.toggle('letter', story.letter === true);
 document.querySelector('#date').textContent=`GRUODŽIO ${n} D.`;
 document.querySelector('#heading').textContent=story.title;
 document.querySelector('#message').textContent=story.text;
