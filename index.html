@@ -22,6 +22,18 @@ dialog button{background:#702d3b;color:white;border:0;border-radius:8px;padding:
 @keyframes open{from{opacity:0;transform:scale(.85) rotateY(-30deg)}to{opacity:1;transform:none}}
 footer{font-size:13px}
 #message{white-space:pre-line}
+#message .advent-facts{margin:0;padding:0 0 0 1.65rem;white-space:normal}
+.advent-facts>li{padding:0 0 14px .25rem;margin:0 0 14px;border-bottom:1px solid #c6a46e70}
+.advent-facts>li::marker{font-weight:bold}
+.advent-facts h3{margin:0 0 5px;font:700 1.02rem Georgia,serif;line-height:1.28}
+.advent-facts p{margin:0;line-height:1.48;white-space:pre-line}
+.advent-facts .chicky-answer{display:flex;align-items:flex-start;gap:12px}
+.chicky-answer p{flex:1}
+.chicky-answer figure{flex:0 0 95px;margin:0;text-align:center}
+.chicky-answer img{display:block;width:100%;height:auto;border-radius:8px}
+.chicky-answer figcaption{font-size:.68rem;line-height:1.24;margin-top:3px}
+.chicky-answer a{color:inherit}
+@media(max-width:365px){.chicky-answer figure{flex-basis:70px}}
 dialog.letter{max-height:calc(100dvh - 32px);overflow-y:auto}
 dialog.letter #message{text-align:left}
 #media img,#media video{max-width:100%;border-radius:10px;margin:12px 0}
@@ -94,7 +106,8 @@ end:'Ne visus sunkumus galima pamatyti akimis. Bet tai nereiškia, kad jų nėra
 17:{"title":"Susipažinkite – MIKTIŪDĖ!","text":"Oficiali Timuko ištikimiausio draugo dosjė:\n\n🧸 Kilmės vieta: „McDonald's“.\n\n❤️ Pareigos: amžinasis Timuko draugas.\n\n🔍 Vardo kilmė: iki šiol neišaiškinta.\n\n🤫 Vardo reikšmė: žinoma tik pačiam Timukui.\n\n😎 Išvaizda: šiek tiek gyvenimo mačiusi.\n\n🎨 Kūno dekoracijos: originalūs, rankų darbo piešiniai.\n\n💰 Rinkos vertė: simbolinė.\n\n💎 Vertė Timukui: neįkainojama.\n\n🔄 Galimybė pakeisti nauju žaislu: labai abejotina.\n\n📖 Oficialus vertimas į lietuvių kalbą: neegzistuoja.\n\nNet mama, turinti beveik ketverių metų Timuko kalbos vertėjos darbo patirtį, šio žodžio kilmės iššifruoti nesugebėjo.\n\nBet juk tikrai draugystei vertimo nereikia! ❤️","letter":true,"image":"miktiude-2026-12-17.jpg","imageAlt":"Timuko pliušinis draugas Miktiūdė"},
 18:{"title":"TIMUKO GYVENIMO FILOSOFIJA","text":"10 gyvenimo taisyklių. Ketverių metų patirtis.\n\n1. Draudimas – dar ne kliūtis.\n\nJeigu mama neįjungia televizoriaus, pasiimk pultelį. Jeigu uždaro duris, atsinešk palipuką. Gyvenime svarbu ne ieškoti pasiteisinimų, o rasti sprendimus.\n\n2. Meilę reikia mokėti parodyti.\n\nApkabink, pabučiuok, paplonink balselį. Tinkamai parinkta intonacija kartais padeda pasiekti daugiau nei ilgos derybos.\n\n3. Pagalba turi būti suteikiama tik jos paprašius.\n\nJeigu matai, kad man nepavyksta, tai dar nereiškia, kad gali kišti nagus. Kai reikės pagalbos, būsi informuotas.\n\n4. Taisyklės būtinos.\n\nVisi privalo jų laikytis. Taisyklių kūrėjui, savaime suprantama, gali būti taikomos išimtys.\n\n5. Emocijų nereikia laikyti savyje.\n\nJeigu nepavyko, pyk. Jeigu labai nepavyko, pyk labai garsiai. Pasirūpink, kad apie nesėkmę sužinotų visi namuose.\n\n6. Švęsk net mažiausias pergales.\n\nĮsipylei vandens neužliejęs virtuvės? Užsisegei striukę neišplėšęs užtrauktuko? Didžiuokis savimi! Ne visos gyvenimo pergalės matuojamos medaliais.\n\n7. Mokėk tinkamai formuluoti klausimus.\n\nJeigu ryte negalima žiūrėti televizoriaus, neklausk, ar jau galima jį įjungti. Klausk, ar jau diena. Anksčiau ar vėliau kas nors suklys.\n\n8. Reikalauk skaidrumo.\n\nKiekvienas šeimos narys, prieš palikdamas namus, privalo informuoti, kur eina, kodėl eina ir kada grįš. Amžius nuo atsakomybės neatleidžia.\n\n9. Niekada nenuvertink savo galimybių.\n\nJeigu kažko nepasieki, susirask, ant ko palipti. Ūgis nėra argumentas atsisakyti savo tikslų.\n\n10. Būk savo gyvenimo vadovas.\n\nNesvarbu, kad tau tik ketveri. Svarbiausia, kad aplinkiniai suprastų, kas čia vadovauja.\n\nGyvenimo filosofijos autorius – Timukas.\n\nSuaugusiesiems rekomenduojama taikyti pasirinktinai.","letter":true},
 19:{"title": "🔍 Timuko metų detektyvas", "text": "Penki klausimai apie mažo žmogaus didelius metų pasiekimus. Surinkite 5 iš 5 ir atsisiųskite Timuko diplomą!", "letter": true, "quiz": true},
-20: {"title":"Didysis Timuko maisto turnyras","text":"Du pasirinkimai, o toliau keliauja tik vienas. Kaip manote, kas laimės? 🥒","video":"timuko-maisto-turnyras-2026-12-20.mp4"}
+20: {"title":"Didysis Timuko maisto turnyras","text":"Du pasirinkimai, o toliau keliauja tik vienas. Kaip manote, kas laimės? 🥒","video":"timuko-maisto-turnyras-2026-12-20.mp4"},
+21: {"title":"10 faktų apie Timuką, kurių galbūt nežinojote","letter":true,"facts":[["Ko Timukas labiausiai nemėgsta?","Svogūnų ir kepamos mėsos kvapo. Vos pradėjus kepti mėsą, jis įsiveržia į virtuvę ir reikalauja nutraukti visus darbus, nes jam, matote, smirda."],["Kokią frazę dažniausiai kartoja?","„TUOJ PAT!“\nTuoj pat atnešk, tuoj pat įpilk, tuoj pat paduok. Laukimas nėra jo stiprioji pusė."],["Koks keisčiausias jo įprotis?","Kišti savo mylimo pleduko kampelį į nosį. Kodėl? Geras klausimas. 😄"],["Ko jis labiausiai bijo?","Vorų. Net ir pats mažiausias voriukas gali sukelti didžiulę paniką."],["Kas jį greičiausiai prajuokina?","Filmukas „Where’s Chicky?“ apie mažą geltoną viščiuką, kuris kažkur eina, krenta, čiuožia ir vėl eina. Nė vieno žodžio, mamai visiškai nesuprantamas siužetas, o Timukui – puikiausia komedija."],["Ką jis daro, kai niekas nemato?","Piešia ant sienų. Naujausias meno kūrinys – raudonas kryžius ant baltos sienos. Atlikimo technika – flomasteris."],["Koks jo mėgstamiausias kvapas?","Arbūzų. 🍉"],["Kuo jis labiausiai panašus į mamą?","Vadovavimo ir kontrolės sugebėjimais. Viską turime sukontroliuoti, visus sužiūrėti ir visiems suvadovauti. Šitoje vietoje – visiška mamos kopija."],["Kokia jo didžiausia silpnybė?","Agurkai. Jiems atsispirti praktiškai neįmanoma. 🥒"],["Koks netikėtas jo gebėjimas?","Būti trijose vietose vienu metu. Fizikos mokslas šio reiškinio dar nepaaiškino, bet mūsų namuose jis stebimas kasdien."]],"end":"O kuris faktas apie Timuką jus labiausiai nustebino?"}
 };
 
 const grid=document.querySelector('#grid');
@@ -248,7 +261,29 @@ modal.classList.toggle('letter', story.letter === true);
 document.querySelector('#date').textContent=`GRUODŽIO ${n} D.`;
 document.querySelector('#heading').textContent=story.title;
 const message=document.querySelector('#message');
-message.textContent=story.text;
+message.textContent=story.text||'';
+if(story.facts){
+  const list=document.createElement('ol');
+  list.className='advent-facts';
+  story.facts.forEach(([question,answer],i)=>{
+    const item=document.createElement('li');
+    const heading=document.createElement('h3');
+    const text=document.createElement('p');
+    heading.textContent=question;
+    text.textContent=answer;
+    item.append(heading);
+    if(i===4){
+      const body=document.createElement('div');body.className='chicky-answer';
+      const figure=document.createElement('figure');
+      const img=document.createElement('img');img.src='chicky-xilam-21.webp';img.alt='Geltonas viščiukas Chicky';img.width=220;img.height=149;
+      const caption=document.createElement('figcaption');
+      const link=document.createElement('a');link.href='https://xilam.com/media/chicky-2/';link.textContent='Šaltinis: Xilam';
+      caption.append(link);figure.append(img,caption);body.append(text,figure);item.append(body);
+    }else item.append(text);
+    list.append(item);
+  });
+  message.append(list);
+}
 if(story.horoscope){
   const blocks=story.text.split('\n');
   message.replaceChildren(...blocks.flatMap((line,i)=>{
